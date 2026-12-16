@@ -5,7 +5,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 /* 1. Sayfa açılırken sırayla belirme */
 if(!noMotion.matches){
   const items=[
-    ['.avail',.04],['h1',.16],['.intro p',.28],['#works h2',.4],['#works > p',.5],
+    ['.avail',.04],['h1',.16],['.intro p',.28],['#works .section-head h2',.4],['#works .section-head p',.5],
     ['#experience h3',0],['.about img',0]
   ];
   const els=[];
