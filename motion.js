@@ -47,36 +47,4 @@ if(!noMotion.matches){
   noMotion.addEventListener('change',queue);
   layout();
 })();
-
-/* 4. Menüde kayan seçim işareti */
-(()=>{
-  const nav=$('header nav');if(!nav)return;
-  const links=$$('a',nav);links.forEach(a=>a.setAttribute('data-t',a.textContent));
-  const keys=['works','experience','about','contact'];
-  let frame=0,pending='',timer;
-  function render(){
-    frame=0;
-    const secs=keys.map(k=>[k,document.getElementById(k)]).filter(x=>x[1]).sort((a,b)=>a[1].getBoundingClientRect().top-b[1].getBoundingClientRect().top);
-    let key='';
-    for(const [k,el] of secs)if(el.getBoundingClientRect().top<=Math.max(90,innerHeight*.24))key=k;
-    if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)key='contact';
-    key=pending||key||'works';
-    const active=links.find(a=>a.hash==='#'+key);if(!active)return;
-    links.forEach(a=>{if(a===active)a.setAttribute('aria-current','location');else a.setAttribute('aria-current','false')});
-    let m=$('[data-segment-indicator]',nav);
-    if(!m){m=document.createElement('i');m.setAttribute('data-segment-indicator','');m.setAttribute('aria-hidden','true');nav.prepend(m)}
-    const r=active.getBoundingClientRect(),n=nav.getBoundingClientRect();
-    m.style.width=r.width+'px';m.style.height=r.height+'px';
-    m.style.transform='translate('+(r.left-n.left)+'px,'+(r.top-n.top)+'px)';
-    requestAnimationFrame(()=>m.classList.add('ready'));
-  }
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(render)};
-  document.addEventListener('click',e=>{
-    const a=e.target.closest('header nav a');if(!a||!keys.includes(a.hash.slice(1)))return;
-    pending=a.hash.slice(1);schedule();clearTimeout(timer);timer=setTimeout(()=>{pending='';schedule()},900);
-  },true);
-  for(const ev of ['scroll','resize','hashchange','pageshow'])addEventListener(ev,schedule,{passive:true});
-  if(document.fonts)document.fonts.ready.then(schedule);
-  schedule();
-})();
 })();
