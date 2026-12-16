@@ -5,7 +5,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 /* 1. Sayfa açılırken sırayla belirme */
 if(!noMotion.matches){
   /* Tek koreografi: yalnızca hero açılışı ve proje kutuları belirir; diğer bölümler sabit */
-  const items=[['.avail',.03],['h1',.1],['.intro p',.17]];
+  const items=[['h1',.05],['.intro p',.15]];
   const els=[];
   for(const [sel,d] of items){const el=$(sel);if(el)els.push([el,d])}
   $$('#works .work').forEach((el,i)=>els.push([el,i===0?.3:0]));

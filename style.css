@@ -299,7 +299,7 @@ html.lightbox-open{overflow:hidden}
 
 /* Hero: dengeli satır kırılımı ve sıkı dikey ritim */
 .intro h1{max-width:17em;text-wrap:balance}
-.intro{padding-bottom:var(--space-10)}
+.intro{display:flex;flex-direction:column;justify-content:center;min-height:80vh;min-height:80svh;padding-block:var(--space-10)}
 #works{padding-top:0}
 
 /* ===== Experience: dikey zaman çizgisi (tarihler gerçek bir sıra) ===== */
