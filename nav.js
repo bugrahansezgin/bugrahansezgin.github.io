@@ -62,3 +62,13 @@ for(const ev of ['scroll','resize','hashchange','pageshow'])addEventListener(ev,
 if(document.fonts)document.fonts.ready.then(schedule);
 schedule();
 })();
+
+/* Contact: e-postayı panoya kopyala */
+(()=>{
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-copy]');if(!b)return;
+    const label=b.querySelector('span'),text=b.dataset.copy,orig=label.textContent;
+    const done=()=>{label.textContent='Copied';clearTimeout(b._t);b._t=setTimeout(()=>{label.textContent=orig},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,()=>{})}
+  });
+})();

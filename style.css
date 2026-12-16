@@ -95,7 +95,7 @@ article{padding-bottom:40px}article h1{font-size:clamp(26px,4vw,30px)}article h2
 .ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ctl select,.ctl input:not([type=checkbox]){display:block;width:100%;background:#252528;color:#fafafa;border:1px solid #49494d;border-radius:var(--radius-sm);padding:6px;font:inherit}
 .tok ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}.tok li{background:#242427;border:1px solid #39393e;border-radius:7px;padding:0 8px;font-size:13px}
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}figure{margin:0;background:var(--color-surface);border-radius:14px;padding:20px}figcaption{display:flex;gap:var(--space-3);align-items:center}figcaption img{width:44px;height:44px;border-radius:50%}figcaption b,figcaption small{display:block}figcaption small{color:var(--color-text-muted);line-height:20px}blockquote{margin:14px 0 0;font-size:16px;line-height:25px;color:var(--color-text-secondary)}
-footer{text-align:center;padding:64px 16px;border-top:1px solid var(--color-border)}.mail{font-size:clamp(20px,4vw,32px)}footer div{display:flex;gap:var(--space-5);justify-content:center;margin-top:24px}
+footer{border-top:1px solid var(--color-border)}
 @media(max-width:700px){.cards,.quotes,.jobs li{grid-template-columns:1fr}.about{flex-direction:column;align-items:flex-start}section{padding:40px 0}}
 
 /* ===== Hareket / animasyonlar (eski Framer sitesinden) ===== */
@@ -301,3 +301,30 @@ html.lightbox-open{overflow:hidden}
 .intro h1{max-width:17em;text-wrap:balance}
 .intro{padding-bottom:var(--space-10)}
 #works{padding-top:0}
+
+/* ===== Experience: dikey zaman çizgisi (tarihler gerçek bir sıra) ===== */
+.jobs li{position:relative;padding:var(--space-6) 0 var(--space-6) var(--space-8);border-top:0}
+.jobs li::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--color-border)}
+.jobs li:first-child::before{top:calc(var(--space-6) + 10px)}
+.jobs li:last-child::before{bottom:auto;height:calc(var(--space-6) + 10px)}
+.jobs li::after{content:"";position:absolute;left:0;top:calc(var(--space-6) + 6px);width:9px;height:9px;border-radius:var(--radius-pill);background:var(--color-bg-deep);box-shadow:inset 0 0 0 1.5px var(--color-text-muted)}
+.jobs li:first-child::after{background:var(--color-white);box-shadow:none}
+@media(max-width:809.98px){.jobs li{padding-left:var(--space-6)}}
+
+/* ===== About: masaüstünde iki sütun (başlık solda, metin sağda), okunur satır uzunluğu ===== */
+.about p{max-width:62ch}
+@media(min-width:810px){
+.about>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--space-10);row-gap:var(--space-4);align-items:start;flex:1}
+.about .section-head{display:contents}
+.about h2{grid-column:1;grid-row:1/span 2}
+.about .section-head p,.about>div>p{grid-column:2;margin:0}
+}
+
+/* ===== Contact: büyük e-posta (kopyalanabilir) ve secondary link butonları ===== */
+footer{padding:var(--space-16) max(20px,calc((100% - 1200px)/2))}
+footer>p{margin:0 0 var(--space-3)}
+.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-6)}
+.mail{font-size:clamp(26px,6.2vw,64px);line-height:1.1;letter-spacing:var(--tracking-tight);font-weight:var(--font-weight-medium);color:var(--color-text-primary);text-decoration:none;overflow-wrap:anywhere}
+@media(hover:hover) and (pointer:fine){.mail:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}}
+.copy-mail{min-width:128px}
+.links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
