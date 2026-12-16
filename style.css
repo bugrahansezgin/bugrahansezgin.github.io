@@ -50,8 +50,8 @@ nav>[data-segment-indicator].ready{transition:transform 240ms ease,width 240ms e
 }
 
 /* ===== Proje kartları: yatay kutu (sol metin, sağ görsel) ===== */
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto auto 1fr auto auto;column-gap:48px;padding:36px;background:#1d1d1d;border-radius:32px;margin:0 0 40px}
-.work img,.work video{grid-column:2;grid-row:1/-1;border-radius:20px;align-self:center}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:32px;padding:24px;background:#1d1d1d;border-radius:32px;margin:0 0 40px}
+.work img,.work video{grid-column:2;grid-row:1/-1;border-radius:20px;align-self:stretch;height:100%}
 .work h3{grid-column:1;grid-row:1;font-size:clamp(24px,3.2vw,40px);letter-spacing:-.03em;margin:0 0 12px}
 .work p{grid-column:1;grid-row:2;margin:0}
 .work .tags{grid-column:1;grid-row:4;margin:24px 0 16px}
@@ -59,7 +59,7 @@ nav>[data-segment-indicator].ready{transition:transform 240ms ease,width 240ms e
 .work .tags li{background:#121212}
 @media(prefers-reduced-motion:no-preference){#works .work{background:#1d1d1d}}
 @media(max-width:809.98px){
-.work{grid-template-columns:1fr;grid-template-rows:none;padding:20px;border-radius:24px;row-gap:0}
+.work{grid-template-columns:1fr;grid-template-rows:none;padding:24px;border-radius:24px;row-gap:0}
 .work img,.work video{grid-column:1;grid-row:1;margin-bottom:20px}
 .work h3,.work p,.work .tags,.work small{grid-column:1;grid-row:auto}
 .work h3{font-size:24px}
