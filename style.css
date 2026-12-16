@@ -258,3 +258,11 @@ html.lightbox-open{overflow:hidden}
 .lightbox__close:focus-visible{outline:2px solid var(--color-white);outline-offset:2px}
 .lightbox__close svg{width:20px;height:20px}
 @media(prefers-reduced-motion:reduce){.lightbox,.lightbox__panel{transition:none}}
+
+/* Küçük ekranlarda kutular kesilmesin (motion.js mod seçer) */
+@media(prefers-reduced-motion:no-preference){
+#works.works--nohead .section-head{position:static;will-change:auto}
+#works.works--flow .section-head{position:static;will-change:auto}
+#works.works--flow .work{position:static;scale:1;opacity:1}
+#works.works--flow .work>*{filter:none}
+}
