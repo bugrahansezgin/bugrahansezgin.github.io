@@ -173,7 +173,8 @@ html.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.menu-btn,.menu-btn i{transition:none}.menu-btn:active{transform:none}.menu-overlay li{transform:none;transition:none;transition-delay:0s!important}.menu-overlay{transition:opacity .15s linear,visibility .15s}}
 
 /* ===== Üst bar: Framer görünümü, tablar sağda Resume'nin yanında, blurlu arka plan ===== */
-header{display:flex;align-items:center;justify-content:flex-start;gap:var(--space-6);padding:16px 20px;background:var(--color-bg-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header{display:flex;align-items:center;justify-content:flex-start;gap:var(--space-6);padding:16px 20px;background:transparent;transition:background-color .2s ease}
+header.is-stuck{background:var(--color-bg-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 header .logo{margin-right:auto;font-size:var(--text-base);font-weight:var(--font-weight-medium);color:var(--color-text-secondary)}
 header nav{background:var(--color-nav-bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:40px;padding:2px}
 header nav a{height:48px;padding:0 16px;border-radius:40px;align-items:center;justify-content:center;font-size:var(--text-base);font-weight:var(--font-weight-medium)}
@@ -303,7 +304,7 @@ html{overflow-x:clip}
 .intro{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:80vh;min-height:80svh;padding-block:var(--space-10)}
 .intro h1{font-size:clamp(38px,6.4vw,92px);line-height:1.05;max-width:14em;text-wrap:balance;margin-inline:auto}
 .intro p{max-width:34em;margin:var(--space-8) auto 0;font-size:clamp(16px,1.6vw,22px);line-height:2;text-wrap:balance}
-.intro::before,.intro::after{content:"";position:absolute;inset:-80px calc(50% - 50vw);pointer-events:none}
+.intro::before,.intro::after{content:"";position:absolute;inset:-160px calc(50% - 50vw) -80px;pointer-events:none}
 .intro::before{z-index:-2;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(440px 340px at var(--x,50%) var(--y,42%),#000,transparent);mask-image:radial-gradient(440px 340px at var(--x,50%) var(--y,42%),#000,transparent)}
 .intro::after{z-index:-1;background:radial-gradient(540px 400px at var(--x,50%) var(--y,42%),rgba(102,65,216,.22),transparent 70%)}
 #works{padding-top:0}
@@ -349,3 +350,16 @@ article>p,article>h2,article>h3,article>h4,article>h5,article>ul,article>ol{max-
 
 /* Sosyal link butonlarındaki ikonlar */
 .links .btn .icon{width:20px;height:20px}
+
+/* Metinler seçilemez (e-posta adresi hariç) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mail{-webkit-user-select:text;user-select:text}
+
+/* Figma tarzı imleç (cursor.js) */
+html.has-cursor,html.has-cursor *{cursor:none!important}
+.cursor{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;color:var(--color-cursor,#6641d8);opacity:0;transition:opacity .15s ease;will-change:transform}
+.cursor.is-on{opacity:1}
+.cursor__arrow{display:block;transition:transform var(--duration-press) var(--ease-out);transform-origin:3px 2.5px}
+.cursor.is-down .cursor__arrow{transform:scale(.85)}
+.cursor__label{position:absolute;left:14px;top:20px;padding:3px 8px;border-radius:6px;background:currentColor;font-size:12px;font-weight:var(--font-weight-medium);line-height:16px;white-space:nowrap;will-change:transform}
+.cursor__label{color:#fff;background:var(--color-cursor,#6641d8)}

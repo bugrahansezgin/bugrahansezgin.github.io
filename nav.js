@@ -60,6 +60,9 @@ document.addEventListener('click',e=>{
 },true);
 for(const ev of ['scroll','resize','hashchange','pageshow'])addEventListener(ev,schedule,{passive:true});
 if(document.fonts)document.fonts.ready.then(schedule);
+/* Sayfa en üstteyken üst bar saydam (hero ışığı kesilmesin); kaydırınca buzlu cam */
+const stuck=()=>host.classList.toggle('is-stuck',scrollY>4);
+addEventListener('scroll',stuck,{passive:true});stuck();
 schedule();
 })();
 
