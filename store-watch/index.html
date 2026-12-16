@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store Watch | Bugrahan Sezgin</title><meta name="description" content="Store Watch is an internal tool I designed and shipped in two days to track competitor App Store and Google Play listings in one panel.">
+<link rel="canonical" href="https://www.bugrahansezgin.com/store-watch/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#121212"><meta property="og:type" content="article"><meta property="og:url" content="https://www.bugrahansezgin.com/store-watch/"><meta property="og:site_name" content="Bugrahan Sezgin"><meta property="og:title" content="Store Watch | Bugrahan Sezgin"><meta property="og:description" content="Store Watch is an internal tool I designed and shipped in two days to track competitor App Store and Google Play listings in one panel.">
+<link rel="preload" href="/assets/s400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/s500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/s700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header id="site-header"></header><script src="/nav.js"></script><script src="/cursor.js" defer></script>
+<main><article><img class="hero" src="../assets/store-watch-cover.svg" width="1600" height="1200" alt="Store Watch"><div class="title"><h1>Store Watch</h1></div><h2>Overview</h2><div class="cards"><div><b>My Role</b><span>Product designer: problem framing, product design, UI, and direction of the build with an AI coding assistant</span></div><div><b>Team</b><span>Solo, for the Wavera product team (Fomo, AI social)</span></div><div><b>Timeline</b><span>2 days in September 2026, then iterated as the team used it</span></div><div><b>Stack</b><span>GitHub Actions, GitHub Pages, Python, App Store and Google Play public data, GitHub Models</span></div><div><b>Cost</b><span>$0 per month</span></div><div><b>Scale</b><span>9 competitor products, 17 store listings, US storefront</span></div><div class="wide summary"><b><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12C7.971 12 12 7.971 12 3C12 7.971 16.029 12 21 12C16.029 12 12 16.029 12 21C12 16.029 7.971 12 3 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Summary</b><span>Store Watch is an internal tool I designed and shipped in two days to replace manual competitor tracking. Every Monday it captures the App Store and Google Play listings of our competitors, compares them with the week before, and shows what changed in one panel: screenshots, icons, names, prices, descriptions, versions and reviews.</span></div></div>
+
+<h3>The Problem</h3>
+<p>We were designing Fomo in a fast-moving category, and our competitors changed their store presence almost weekly. We had no reliable way to see it.</p>
+<ul>
+<li><b>Tracking was manual and memory-based.</b> Someone opened each listing, scrolled, and tried to remember what it looked like last time. Changes were noticed late or never.</li>
+<li><b>Old screenshots disappear.</b> When a competitor replaced their screenshots, the previous set was gone. We could not compare before and after, so we could not learn from their tests.</li>
+<li><b>Signals were scattered.</b> Screenshots, release notes, rating shifts, price changes and reviews each lived on a different page, across two stores.</li>
+<li><b>Paid tools did not fit.</b> Commercial store-intelligence tools exist, but they are priced for marketing teams and built around keywords and downloads, not around what a product designer needs: the visual and messaging changes.</li>
+</ul>
+
+<h3>Goals &amp; Constraints</h3>
+<p>The goal was a panel the team opens once a week and immediately knows what competitors changed, without anyone maintaining it.</p>
+<ol>
+<li><b>Zero maintenance.</b> It runs on its own every Monday. No one has to remember to check.</li>
+<li><b>Before vs after, side by side.</b> Every screenshot change keeps both versions, slot by slot.</li>
+<li><b>Both stores, one product.</b> App Store and Google Play listings of the same app live together.</li>
+<li><b>Adding a competitor takes 30 seconds</b> and needs no code.</li>
+<li><b>$0 to run.</b> No servers, no subscriptions.</li>
+</ol>
+<p>The main constraint: I am a designer, not an engineer. I owned the product and every design decision, and used an AI coding assistant to write the code.</p>
+
+<h3>The Solution</h3>
+<p>Store Watch is built around one question: <i>what changed since last week?</i></p>
+<h4>1. Activity: the weekly feed</h4>
+<p>Every change lands as a dated row: screenshots, icon, name, price, new release, rating move. Screenshot and icon rows show a before/after thumbnail inline, so most changes are understood without a click. Filters narrow the feed to App Store, Google Play or one app.</p>
+<h4>2. Before vs after: the compare view</h4>
+<p>Opening a screenshot change shows both sets aligned slot by slot. Each slot is tagged <i>Replaced</i>, <i>New</i>, <i>Removed</i> or <i>Moved from #n</i>. Unchanged slots are dimmed so the eye goes straight to what moved. A second view groups them as Added / Removed.</p>
+<h4>3. Watchlist and app detail</h4>
+<p>The watchlist groups each product’s App Store and Google Play listings into one card with a store switch. Inside an app, four tabs cover the full listing:</p>
+<ul>
+<li><b>Screenshots:</b> the current set, full size on click.</li>
+<li><b>Reviews:</b> every collected review, star distribution, and 7- and 30-day averages.</li>
+<li><b>Versions:</b> full release history with an AI read of each release: what was added, changed, removed and fixed, and where the product is heading.</li>
+<li><b>Description:</b> every version of the store description, with a line diff between them.</li>
+</ul>
+
+<h3>Key Decisions &amp; Trade-offs</h3>
+<ul>
+<li><b>GitHub Actions and Pages instead of a server or SaaS.</b> Free, always on, and every snapshot is a commit, so history cannot get lost. Trade-off: setup happens in GitHub’s UI, which is unfamiliar to non-engineers.</li>
+<li><b>Screenshots from the live store page, not Apple’s API.</b> The API often returns an outdated device-size set; the page shows what users actually see. Trade-off: page structure can change, so the tool keeps the last good set instead of falling back to stale data.</li>
+<li><b>Change type per slot, not “9 added, 9 removed”.</b> A reorder or a single swapped hero image is a very different signal from a full redesign. Trade-off: more logic to classify changes.</li>
+<li><b>One card per product, store switch inside.</b> We think in products, not listings, so comparing iOS and Android positioning becomes one click. Trade-off: grouping by name can mis-match; a manual group override covers edge cases.</li>
+<li><b>AI on releases, not on reviews.</b> Review summaries were generic; release analysis answers our real question: what did they ship and drop? Trade-off: release notes are often vague, so the AI uses notes, description diffs and listing changes as evidence.</li>
+<li><b>Each review and release read by the AI exactly once.</b> Keeps it free and fast. Trade-off: insights build up over time instead of being regenerated.</li>
+<li><b>Weekly instead of daily.</b> Matches how the team actually reviews competitors and halves the noise. Trade-off: a change made and reverted mid-week is missed.</li>
+</ul>
+
+<h3>Iterations &amp; What Broke</h3>
+<p>The first version shipped in a day. The real design work came from using it and fixing what did not match reality.</p>
+<ol>
+<li><b>A competitor’s panel showed screenshots that were no longer on the App Store.</b> I switched the source to the live store page and stopped the tool from flipping back to stale data on a bad fetch.</li>
+<li><b>We needed more than visuals:</b> what users say, and what each release shipped. I added reviews, version history and description history per app.</li>
+<li><b>Half our competitors are Android-first.</b> I added Google Play, then grouped both stores under one product with a store switch.</li>
+<li><b>AI review summaries were generic and repeated work every run.</b> I removed them and moved AI to release analysis, reading each item once.</li>
+<li><b>The list view wasted space and the feed had two filter rows.</b> I made the watchlist two-column, merged the store filter into one control, and added real store logos.</li>
+<li><b>One stray comma in the app list emptied the whole panel.</b> The tool now repairs small mistakes and refuses to wipe data on a broken file.</li>
+</ol>
+
+<h3>Impact</h3>
+<p>Competitor research went from an occasional manual chore to a five-minute Monday read.</p>
+<ul>
+<li><b>Nothing slips anymore.</b> 17 listings across 9 products are checked automatically every week, and changes arrive with their before state preserved.</li>
+<li><b>We learn from their experiments.</b> Seeing exactly which screenshot slot a competitor replaced, and what they changed it to, turns their tests into free input for our own App Store screenshots.</li>
+<li><b>One place for every signal.</b> Visuals, copy, releases, ratings and reviews for both stores sit in one panel instead of a dozen tabs.</li>
+<li><b>Faster, grounded discussions.</b> In design and product reviews we point to the panel instead of describing what we remember a competitor doing.</li>
+<li><b>No budget, no upkeep.</b> It costs nothing to run, and adding or removing a competitor is a paste-a-link action anyone on the team can do.</li>
+</ul>
+
+<h3>Learnings &amp; Next Steps</h3>
+<ul>
+<li><b>Designers can ship tools, not just mockups.</b> With an AI coding assistant, my job shifted to framing the problem, making the calls and testing against reality, which are the same skills as product design.</li>
+<li><b>Real data is the best design review.</b> Every major iteration came from a mismatch between what the panel showed and what the store showed.</li>
+<li><b>Remove features that do not earn their place.</b> The AI review summary looked impressive but was not used. Moving AI to releases made it useful.</li>
+<li><b>Design for the mistakes people will make.</b> The most damaging bug was not in the code but in a hand-edited file, so the tool now protects against it.</li>
+</ul>
+<p>Next: track In-App Events and Custom Product Pages, add storefronts beyond the US, and send a short weekly digest to Slack.</p>
+</article><div class="next" role="navigation" aria-label="More projects"><a class="next-card" href="../fomo-ai-social-media/" style="--tint:#6641d8"><span class="next-text"><small>Next project</small><b>Fomo - Designing an AI Social App from the Ground Up</b></span><img src="../assets/QpJCw-first.webp" width="2234" height="1257" alt="" loading="lazy"></a><a class="btn btn--secondary" href="/#works">All work</a></div></main>
+<footer id="contact"><p>Have a project in mind? Let’s talk.</p><div class="mail-row"><a class="mail" href="mailto:bugrahansezgin@gmail.com">bugrahansezgin@gmail.com</a><button class="btn btn--secondary copy-mail" type="button" data-copy="bugrahansezgin@gmail.com" aria-live="polite"><span>Copy email</span></button></div></footer>
+<script src="../lightbox.js" defer></script>
+</body></html>
