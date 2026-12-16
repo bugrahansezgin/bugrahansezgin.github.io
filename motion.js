@@ -25,11 +25,11 @@ if(!noMotion.matches){
   function layout(){
     const mobile=innerWidth<810;
     /* Başlık üst barın altında sabit kalır; kutular başlığın 40px altında yığılır */
-    const barH=bar?bar.offsetHeight:(mobile?80:84), headH=head?head.offsetHeight:0, gap=40;
+    const barH=bar?bar.offsetHeight:(mobile?80:84), headH=head?head.offsetHeight:0, gap=40, offset=16;
     document.documentElement.style.setProperty('--header-h',barH+'px');
     cards.forEach((c,i)=>{
       c.style.setProperty('--card-order',i+1);
-      c.style.setProperty('--card-top',(barH+headH+gap+Math.min(i,3)*(mobile?5:10))+'px');
+      c.style.setProperty('--card-top',(barH+offset+headH+gap+Math.min(i,3)*(mobile?5:10))+'px');
     });
     queue();
   }
@@ -37,8 +37,17 @@ if(!noMotion.matches){
   if(document.fonts)document.fonts.ready.then(layout);
   function paint(){
     paintFrame=0;
-    if(noMotion.matches){cards.forEach(c=>{c.style.setProperty('--stack-scale','1');c.style.setProperty('--stack-opacity','1');c.style.setProperty('--stack-filter','none')});return}
+    if(noMotion.matches){if(head){head.style.transform='';head.dataset.ty='0'}cards.forEach(c=>{c.style.setProperty('--stack-scale','1');c.style.setProperty('--stack-opacity','1');c.style.setProperty('--stack-filter','none')});return}
     const tops=cards.map(c=>c.getBoundingClientRect().top);
+    if(head){
+      /* Son kutu yerinden çıkınca başlık, kutuyla aynı mesafeyi koruyarak onunla birlikte çıkar */
+      const lastIdx=cards.length-1,stuck=parseFloat(cards[lastIdx].style.getPropertyValue('--card-top'))||0;
+      const stuckHead=(parseFloat(document.documentElement.style.getPropertyValue('--header-h'))||0)+16;
+      const cur=parseFloat(head.dataset.ty||'0'),native=head.getBoundingClientRect().top-cur;
+      let ty=0;
+      if(stuck-tops[lastIdx]>0)ty=Math.min(0,(tops[lastIdx]-(stuck-stuckHead))-native);
+      head.dataset.ty=String(ty);head.style.transform=ty?'translateY('+ty+'px)':'';
+    }
     cards.forEach((c,i)=>{
       const h=c.offsetHeight;
       const p=i+1<cards.length?Math.min(1,Math.max(0,1-(tops[i+1]-tops[i])/h)):0;

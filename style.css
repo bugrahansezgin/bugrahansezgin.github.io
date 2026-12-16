@@ -74,7 +74,7 @@ nav>[data-segment-indicator].ready{transition:transform 240ms ease,width 240ms e
 
 /* ===== Genişlik: alan doldurur, en çok 1200px, en az 320px ===== */
 html{min-width:320px}
-body:has(#works) header,main:has(#works){max-width:1232px}
+main:has(#works){max-width:1240px}
 
 /* ===== Üst menü bileşeni (nav.js) ===== */
 .menu-btn{display:none}
@@ -105,7 +105,7 @@ header nav a{height:48px;padding:0 16px;border-radius:40px;align-items:center;ju
 header nav a:hover{background:rgba(255,255,255,.06)}
 header .resume{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:16px;background:linear-gradient(180deg,#fff,#e2e2e2);color:#111;font-size:18px;font-weight:500;white-space:nowrap}
 main{padding-inline:20px}
-body:has(#works) header,main:has(#works){max-width:1240px}
+main:has(#works){max-width:1240px}
 @media(max-width:809.98px){header{padding:0 20px;gap:0;justify-content:space-between}header nav,header .resume{display:none}}
 
 /* ===== Bölüm başlığı: başlık + alt başlık tek kapsayıcı, aralarında 8px ===== */
@@ -126,5 +126,17 @@ header{max-width:1240px}
 /* ===== Selected work: başlık ile ilk kutu arası 40px; kutular yığılırken başlık sabit kalır ===== */
 .section-head{margin-bottom:40px}
 @media(prefers-reduced-motion:no-preference){
-.section-head{position:sticky;top:var(--header-h,84px);z-index:8}
+.section-head{position:sticky;top:calc(var(--header-h,84px) + 16px);z-index:8;will-change:transform}
 }
+
+/* ===== Experience: screen-darker arka plan (tam genişlik), text-primary isimler, Skills chip hover ===== */
+#experience{background:#0a0a0a;box-shadow:0 0 0 100vmax #0a0a0a;clip-path:inset(0 -100vmax)}
+.jobs b{color:rgba(255,255,255,.95);font-weight:500}
+#experience .tags li{color:rgba(255,255,255,.7);transition:color 200ms ease,box-shadow 200ms ease,background-color 200ms ease}
+@media(hover:hover) and (pointer:fine){
+#experience .tags li:hover{color:rgba(255,255,255,.95);box-shadow:inset 0 -2px 3px rgba(0,0,0,.4),inset 0 2px 6px rgba(255,255,255,.15)}
+}
+@media(prefers-reduced-motion:reduce){#experience .tags li{transition:none}}
+
+/* Üst bar arka planı tam genişlik; içerik 1200px'te kalır */
+header{max-width:none;padding-inline:max(20px,calc((100% - 1200px)/2))}
