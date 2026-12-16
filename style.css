@@ -58,9 +58,13 @@ nav>[data-segment-indicator].ready{transition:transform 240ms ease,width 240ms e
 .work small{grid-column:1;grid-row:5;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
 .work .tags li{background:#121212}
 @media(prefers-reduced-motion:no-preference){#works .work{background:#1d1d1d}}
-@media(max-width:809.98px){
+@media(max-width:1199.98px){
 .work{grid-template-columns:1fr;grid-template-rows:none;padding:24px;border-radius:24px;row-gap:0}
-.work img,.work video{grid-column:1;grid-row:1;margin-bottom:20px}
+.work img,.work video{grid-column:1;grid-row:1;margin-bottom:20px;height:auto;align-self:auto}
 .work h3,.work p,.work .tags,.work small{grid-column:1;grid-row:auto}
 .work h3{font-size:24px}
 }
+
+/* ===== Genişlik: alan doldurur, en çok 1200px, en az 320px ===== */
+html{min-width:320px}
+body:has(#works) header,main:has(#works){max-width:1232px}
