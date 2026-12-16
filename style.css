@@ -46,7 +46,7 @@
   --font-sans:Satoshi,system-ui,sans-serif;
   --font-weight-regular:400; --font-weight-medium:500; --font-weight-bold:700;
   --text-sm:14px; --text-md:16px; --text-base:18px; --text-lg:24px; --text-xl:28px;
-  --text-h1:clamp(32px,6vw,52px);
+  --text-h1:clamp(34px,6vw,68px);
   --text-h2:clamp(28px,4vw,36px);
   --text-work-title:clamp(24px,3.2vw,40px);
   --leading-base:28px;
@@ -114,20 +114,20 @@ nav>[data-segment-indicator]{position:absolute;pointer-events:none;z-index:0;top
 .reveal{opacity:.001;transform:translateY(16px)}
 .reveal.in{opacity:1;transform:none;transition:opacity var(--duration-reveal) var(--ease-out),transform var(--duration-reveal) var(--ease-out);transition-delay:var(--d,0s)}
 nav>[data-segment-indicator].ready{transition:transform var(--duration-base) var(--ease-in-out),width var(--duration-base) var(--ease-in-out),height var(--duration-base) var(--ease-in-out)}
-#works .work{position:sticky;top:var(--card-top,80px);z-index:var(--card-order,1);background:var(--color-bg);transform-origin:top center;scale:var(--stack-scale,1);opacity:var(--stack-opacity,1)}
+#works .work{position:sticky;top:var(--card-top,80px);z-index:var(--card-order,1);background:var(--card-bg);transform-origin:top center;scale:var(--stack-scale,1);opacity:var(--stack-opacity,1)}
 #works .work>*{filter:var(--stack-filter,none)}
 }
 
 /* ===== Proje kartları: yatay kutu (sol info, sağ görsel) ===== */
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-8);padding:24px;background:var(--color-surface);border-radius:var(--radius-2xl);margin:0 0 40px}
+.work{--card-bg:color-mix(in srgb,var(--tint,#1d1d1d) 11%,var(--color-surface));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-8);padding:24px;background:var(--card-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tint,#fff) 16%,transparent);border-radius:var(--radius-2xl);margin:0 0 40px}
 .work img,.work video{grid-column:2;grid-row:1;border-radius:20px;align-self:stretch;height:100%}
 .work .info{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-width:0}
 .work h3{font-size:var(--text-work-title);letter-spacing:-.03em;margin:0 0 12px}
 .work p{margin:0 0 24px}
 .work .tags{margin:auto 0 16px}
 .work small{letter-spacing:.12em;text-transform:uppercase;font-size:var(--text-sm)}
-.work .tags li{background:var(--color-bg)}
-@media(prefers-reduced-motion:no-preference){#works .work{background:var(--color-surface)}}
+.work .tags li{background:color-mix(in srgb,var(--tint,#121212) 7%,var(--color-bg))}
+
 /* tablet ve mobil: görsel üstte, info altta */
 @media(max-width:1199.98px){
 .work{grid-template-columns:1fr;row-gap:var(--space-5);border-radius:var(--radius-xl)}
@@ -296,3 +296,8 @@ html.lightbox-open{overflow:hidden}
 .resume:active{transform:scale(.97)}
 .resume:focus-visible{outline:2px solid var(--color-white);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.resume{transition:none}.resume:active{transform:none}}
+
+/* Hero: dengeli satır kırılımı ve sıkı dikey ritim */
+.intro h1{max-width:17em;text-wrap:balance}
+.intro{padding-bottom:var(--space-10)}
+#works{padding-top:0}

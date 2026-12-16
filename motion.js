@@ -4,13 +4,11 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 
 /* 1. Sayfa açılırken sırayla belirme */
 if(!noMotion.matches){
-  const items=[
-    ['.avail',.03],['h1',.1],['.intro p',.17],['#works .section-head h2',.24],['#works .section-head p',.3],
-    ['#experience h3',0],['.about img',0]
-  ];
+  /* Tek koreografi: yalnızca hero açılışı ve proje kutuları belirir; diğer bölümler sabit */
+  const items=[['.avail',.03],['h1',.1],['.intro p',.17]];
   const els=[];
   for(const [sel,d] of items){const el=$(sel);if(el)els.push([el,d])}
-  $$('#works .work').forEach((el,i)=>els.push([el,i===0?.4:0]));
+  $$('#works .work').forEach((el,i)=>els.push([el,i===0?.3:0]));
   const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.08});
   for(const [el,d] of els){el.classList.add('reveal');el.style.setProperty('--d',d+'s');io.observe(el)}
   /* kaydırırken görünenlerde gecikme olmasın */
