@@ -202,9 +202,6 @@ header{max-width:1240px}
 /* ===== Selected work: başlık ile ilk kutu arası 40px; kutular yığılırken başlık sabit kalır ===== */
 #works .section-head{margin-bottom:var(--space-10)}
 #experience .section-head{margin-bottom:var(--space-4)}
-@media(prefers-reduced-motion:no-preference){
-#works .section-head{position:sticky;top:calc(var(--header-h,84px) + 16px);z-index:8;will-change:transform}
-}
 
 /* ===== Experience: screen-darker arka plan (tam genişlik), text-primary isimler, Skills chip hover ===== */
 #experience{background:var(--color-bg-deep);box-shadow:0 0 0 100vmax var(--color-bg-deep);clip-path:inset(0 -100vmax)}
@@ -277,19 +274,10 @@ html.lightbox-open{overflow:hidden}
 
 /* Küçük ekranlarda kutular kesilmesin (motion.js mod seçer) */
 @media(prefers-reduced-motion:no-preference){
-#works.works--nohead .section-head{position:static;will-change:auto}
-#works.works--flow .section-head{position:static;will-change:auto}
 #works.works--flow .work{position:static;scale:1;opacity:1}
 #works.works--flow .work>*{filter:none}
 }
 .ds-demo .resume{text-decoration:none}
-
-/* Mobil: Selected work başlığı kaydırdıkça küçülür, alt başlık kaybolur (motion.js --head-p ile sürer) */
-@media(prefers-reduced-motion:no-preference){
-#works.works--compact .section-head{pointer-events:none}
-#works.works--compact .section-head h2{transform-origin:left top;scale:calc(1 - .38*var(--head-p,0))}
-#works.works--compact .section-head p{filter:opacity(calc(1 - 1.6*var(--head-p,0)))}
-}
 
 /* Resume butonu: hover / basılı / odak durumları */
 .resume{transition:filter .2s ease,transform .15s ease}
