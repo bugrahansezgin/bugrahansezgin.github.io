@@ -14,7 +14,7 @@ Sitenin renkleri, yazı stilleri, boşlukları ve bileşenleri tek yerde tutulur
 |---|---|
 | Arka plan, kart, çizgi | `--color-bg`, `--color-surface`, `--color-border` |
 | Metin | `--color-text-primary` (beyaz), `--color-text-secondary` (%70), `--color-text-muted` |
-| Buton | `.btn` + `.btn--primary` / `.btn--secondary`; `--color-button-gradient-from/to`, `--color-chip-bg` |
+| Buton | `.btn` + `.btn--primary` / `.btn--secondary`; `--color-button-gradient-from/to`, `--color-button-secondary-bg/-hover/-border` |
 | Yazı boyutu | `--text-sm`, `--text-base`, `--text-lg`, `--text-xl`, `--text-h1`, `--text-h2` |
 | Yazı ağırlığı | `--font-weight-regular`, `-medium`, `-bold` |
 | Köşe | `--radius-sm` … `--radius-2xl`, `--radius-pill` |
