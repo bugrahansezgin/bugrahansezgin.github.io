@@ -119,3 +119,6 @@ body:has(#works) header,main:has(#works){max-width:1240px}
 .cards .summary{background:radial-gradient(100% 150% at 0 0,#3d3d3d 0%,#212121 100%);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px}
 .cards .summary b{display:flex;align-items:center;gap:8px;margin-bottom:16px}
 .cards .summary .spark{width:20px;height:20px;flex:none}
+
+/* ===== Üst bar tüm sayfalarda aynı genişlikte ===== */
+header{max-width:1240px}
