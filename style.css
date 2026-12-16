@@ -18,6 +18,7 @@
   --color-hover-overlay:rgba(255,255,255,.06);
   --color-nav-bg:rgba(33,33,33,.5);
   --color-nav-indicator:rgba(140,140,140,.24);
+  --color-chip-bg:rgba(255,255,255,.06); /* Skills chip */
   /* Renk — metin */
   --color-text:#f2f2f2;
   --color-text-primary:rgba(255,255,255,.95);
@@ -39,7 +40,7 @@
   /* Tipografi */
   --font-sans:Satoshi,system-ui,sans-serif;
   --font-weight-regular:400; --font-weight-medium:500; --font-weight-bold:700;
-  --text-sm:14px; --text-base:18px; --text-lg:24px; --text-xl:28px;
+  --text-sm:14px; --text-md:16px; --text-base:18px; --text-lg:24px; --text-xl:28px;
   --text-h1:clamp(32px,6vw,52px);
   --text-h2:clamp(28px,4vw,36px);
   --text-work-title:clamp(24px,3.2vw,40px);
@@ -71,7 +72,12 @@ mark{background:none;color:inherit}
 .about{display:flex;gap:var(--space-10);align-items:center}.about img{width:200px;border-radius:var(--radius-lg)}
 article{padding-bottom:40px}article h1{font-size:clamp(26px,4vw,30px)}article h2{font-size:var(--text-xl);margin-top:56px}article h3{font-size:var(--text-lg);margin-top:48px}
 .hero,.shot{width:100%;border-radius:14px}.shot{margin:40px 0}.title{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap}
-.try{background:var(--color-button-bg);color:var(--color-button-text);text-decoration:none;border-radius:30px;padding:6px 20px;font-weight:var(--font-weight-medium)}
+/* Butonlar: .btn + .btn--primary (açık gradient) veya .btn--secondary (şeffaf, çerçeveli) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:44px;padding:0 var(--space-5);border:1px solid transparent;border-radius:var(--radius-pill);font:inherit;font-size:var(--text-base);font-weight:var(--font-weight-medium);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background var(--duration-fast,.2s) ease,border-color var(--duration-fast,.2s) ease}
+.btn--primary{background:linear-gradient(180deg,var(--color-button-gradient-from),var(--color-button-gradient-to));color:var(--color-button-text)}
+.btn--secondary{background:var(--color-chip-bg);border-color:var(--color-border);color:var(--color-text-primary)}
+.btn--secondary:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
+.btn:focus-visible{outline:2px solid var(--color-white);outline-offset:2px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}.cards div{background:var(--color-surface);border-radius:var(--radius-md);padding:16px}.cards b,.cards span{display:block}.wide{grid-column:1/-1}
 .play{border:1px solid #363639;border-radius:var(--radius-lg);background:#19191c;padding:16px;font-size:var(--text-sm);margin:24px 0}.play .bar{display:flex;justify-content:space-between}
 .play button[data-t]{border:0;background:none;color:#fafafa;border-radius:var(--radius-lg);width:36px;height:28px;cursor:pointer}.play[data-theme=light] [data-t=light],.play[data-theme=dark] [data-t=dark]{background:#fafafa;color:#19191c}
@@ -225,3 +231,30 @@ header{max-width:none;padding-inline:max(20px,calc((100% - 1200px)/2))}
 pre.ds-code{margin:var(--space-3) 0 0;padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-md);overflow:auto;font-size:var(--text-sm)}
 pre.ds-code code{background:none;padding:0;white-space:pre;color:var(--color-text-secondary)}
 @media(max-width:809.98px){.ds-type{grid-template-columns:1fr;gap:var(--space-3)}.ds-row>code:first-child{min-width:130px}}
+
+/* ===== Experience / About: alt-üst boşluk (Framer: 120 masaüstü, 60 tablet, 48 mobil) ===== */
+#experience,#about{padding-block:120px}
+@media(max-width:1199.98px){#experience,#about{padding-block:60px}}
+@media(max-width:809.98px){#experience,#about{padding-block:48px}}
+
+/* ===== Skills chip: Phosphor ikonlu pill (ikonlar: phosphor-icons/core, MIT) ===== */
+.tags--skill{gap:var(--space-3)}
+.tags--skill li{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4) var(--space-2) var(--space-3);border-radius:var(--radius-pill);background:var(--color-chip-bg);font-size:var(--text-md)}
+.icon{width:16px;height:16px;flex:none}
+
+/* Lightbox — detay sayfalarında görsel/video büyütme (lightbox.js) */
+.shot.is-zoomable{cursor:zoom-in}
+.shot.is-zoomable:focus-visible{outline:2px solid var(--color-white);outline-offset:4px}
+html.lightbox-open{overflow:hidden}
+.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:var(--space-4);background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .2s ease}
+.lightbox[hidden]{display:none}
+.lightbox.is-open{opacity:1}
+.lightbox__panel{position:relative;display:flex;max-width:min(100%,1400px);max-height:100%;padding:var(--space-3);background:var(--color-surface);border-radius:var(--radius-xl);box-shadow:0 24px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform .2s ease}
+.lightbox.is-open .lightbox__panel{transform:none}
+.lightbox__media{display:flex;min-width:0;min-height:0}
+.lightbox__media img,.lightbox__media video{display:block;max-width:100%;max-height:calc(100vh - 2*var(--space-4) - 2*var(--space-3));max-height:calc(100dvh - 2*var(--space-4) - 2*var(--space-3));width:auto;height:auto;object-fit:contain;border-radius:var(--radius-lg)}
+.lightbox__close{position:absolute;top:var(--space-5);right:var(--space-5);display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--radius-pill);background:rgba(20,20,20,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--color-white);cursor:pointer;transition:background .2s ease}
+.lightbox__close:hover{background:rgba(60,60,60,.9)}
+.lightbox__close:focus-visible{outline:2px solid var(--color-white);outline-offset:2px}
+.lightbox__close svg{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.lightbox,.lightbox__panel{transition:none}}

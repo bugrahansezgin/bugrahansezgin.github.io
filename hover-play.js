@@ -13,8 +13,6 @@ for(const v of document.querySelectorAll('video[data-hover-play]')){
     if(!reduce.matches){
       new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)play();else v.pause()}},{threshold:.6}).observe(v);
     }
-    if(!v.closest('a')){v.addEventListener('click',()=>{v.paused?play():v.pause()})}
   }
-  if(!v.closest('a'))v.style.cursor='pointer';
 }
 })();
