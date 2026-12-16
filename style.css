@@ -122,3 +122,9 @@ body:has(#works) header,main:has(#works){max-width:1240px}
 
 /* ===== Üst bar tüm sayfalarda aynı genişlikte ===== */
 header{max-width:1240px}
+
+/* ===== Selected work: başlık ile ilk kutu arası 40px; kutular yığılırken başlık sabit kalır ===== */
+.section-head{margin-bottom:40px}
+@media(prefers-reduced-motion:no-preference){
+.section-head{position:sticky;top:var(--header-h,84px);z-index:8}
+}

@@ -21,14 +21,20 @@ if(!noMotion.matches){
 (()=>{
   const cards=$$('#works .work');if(!cards.length)return;
   let paintFrame=0;
+  const head=$('#works .section-head'),bar=document.getElementById('site-header');
   function layout(){
     const mobile=innerWidth<810;
+    /* Başlık üst barın altında sabit kalır; kutular başlığın 40px altında yığılır */
+    const barH=bar?bar.offsetHeight:(mobile?80:84), headH=head?head.offsetHeight:0, gap=40;
+    document.documentElement.style.setProperty('--header-h',barH+'px');
     cards.forEach((c,i)=>{
       c.style.setProperty('--card-order',i+1);
-      c.style.setProperty('--card-top',((mobile?88:80)+Math.min(i,3)*(mobile?5:10))+'px');
+      c.style.setProperty('--card-top',(barH+headH+gap+Math.min(i,3)*(mobile?5:10))+'px');
     });
     queue();
   }
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>layout());if(head)ro.observe(head);if(bar)ro.observe(bar)}
+  if(document.fonts)document.fonts.ready.then(layout);
   function paint(){
     paintFrame=0;
     if(noMotion.matches){cards.forEach(c=>{c.style.setProperty('--stack-scale','1');c.style.setProperty('--stack-opacity','1');c.style.setProperty('--stack-filter','none')});return}
