@@ -328,3 +328,18 @@ footer>p{margin:0 0 var(--space-3)}
 @media(hover:hover) and (pointer:fine){.mail:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}}
 .copy-mail{min-width:128px}
 .links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+
+/* ===== Proje detay: okunur satır uzunluğu ve "sonraki proje" ===== */
+article>p,article>h2,article>h3,article>h4,article>h5,article>ul,article>ol{max-width:68ch}
+.next{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-6);padding:var(--space-10) 0 var(--space-16);border-top:1px solid var(--color-border)}
+.next-card{--card-bg:color-mix(in srgb,var(--tint,#1d1d1d) 11%,var(--color-surface));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8);align-items:center;width:100%;padding:var(--space-6);border-radius:var(--radius-2xl);background:var(--card-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tint,#fff) 16%,transparent);color:var(--color-text-primary);text-decoration:none;transition:transform var(--duration-press) var(--ease-out)}
+.next-card:active{transform:scale(.99)}
+.next-text{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.next-text small{color:var(--color-text-muted);font-size:var(--text-sm)}
+.next-text b{font-size:var(--text-xl);font-weight:var(--font-weight-medium);line-height:1.25;letter-spacing:-.02em}
+.next-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg)}
+@media(max-width:809.98px){.next-card{grid-template-columns:1fr;gap:var(--space-4);padding:var(--space-2)}.next-card img{order:-1}.next-text{padding:var(--space-3)}}
+@media(prefers-reduced-motion:reduce){.next-card{transition:none}.next-card:active{transform:none}}
+
+/* Sosyal link butonlarındaki ikonlar */
+.links .btn .icon{width:20px;height:20px}
