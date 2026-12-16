@@ -5,16 +5,16 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 /* 1. Sayfa açılırken sırayla belirme */
 if(!noMotion.matches){
   const items=[
-    ['.avail',.04],['h1',.16],['.intro p',.28],['#works .section-head h2',.4],['#works .section-head p',.5],
+    ['.avail',.03],['h1',.1],['.intro p',.17],['#works .section-head h2',.24],['#works .section-head p',.3],
     ['#experience h3',0],['.about img',0]
   ];
   const els=[];
   for(const [sel,d] of items){const el=$(sel);if(el)els.push([el,d])}
-  $$('#works .work').forEach((el,i)=>els.push([el,i===0?.7:0]));
+  $$('#works .work').forEach((el,i)=>els.push([el,i===0?.4:0]));
   const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.08});
   for(const [el,d] of els){el.classList.add('reveal');el.style.setProperty('--d',d+'s');io.observe(el)}
   /* kaydırırken görünenlerde gecikme olmasın */
-  setTimeout(()=>els.forEach(([el])=>el.style.setProperty('--d','0s')),1500);
+  setTimeout(()=>els.forEach(([el])=>el.style.setProperty('--d','0s')),1200);
 }
 
 /* 2. Proje kartları üst üste biner */
@@ -76,7 +76,7 @@ if(!noMotion.matches){
       const p=i+1<cards.length&&layout.mode!=='flow'?Math.min(1,Math.max(0,1-(tops[i+1]-tops[i])/h)):0;
       c.style.setProperty('--stack-scale',String(1-.06*p));
       c.style.setProperty('--stack-opacity',String(1-.45*p));
-      c.style.setProperty('--stack-filter',p>0?'blur('+(1+7*p).toFixed(2)+'px)':'none');
+      c.style.setProperty('--stack-filter',p>0?'blur('+(.5+3.5*p).toFixed(2)+'px)':'none');
     });
   }
   function queue(){if(!paintFrame)paintFrame=requestAnimationFrame(paint)}
