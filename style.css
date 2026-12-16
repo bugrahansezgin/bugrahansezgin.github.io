@@ -283,3 +283,10 @@ html.lightbox-open{overflow:hidden}
 #works.works--compact .section-head h2{transform-origin:left top;scale:calc(1 - .38*var(--head-p,0))}
 #works.works--compact .section-head p{filter:opacity(calc(1 - 1.6*var(--head-p,0)))}
 }
+
+/* Resume butonu: hover / basılı / odak durumları */
+.resume{transition:filter .2s ease,transform .15s ease}
+@media(hover:hover) and (pointer:fine){.resume:hover{filter:brightness(.88)}}
+.resume:active{transform:scale(.97)}
+.resume:focus-visible{outline:2px solid var(--color-white);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.resume{transition:none}.resume:active{transform:none}}
