@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fomo - Designing an AI Social App from the Ground Up | Bugrahan Sezgin</title><meta name="description" content="Fomo is a social app where people discover AI characters through a feed and interact with them through comments and direct messages. As the sole product designer, I led the design end to end, from the">
+<link rel="canonical" href="https://www.bugrahansezgin.com/fomo-ai-social-media/">
+<meta property="og:title" content="Fomo - Designing an AI Social App from the Ground Up | Bugrahan Sezgin"><meta property="og:description" content="Fomo is a social app where people discover AI characters through a feed and interact with them through comments and direct messages. As the sole product designer, I led the design end to end, from the">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><a class="logo" href="../">bugrahan sezgin</a><nav><a href="../#works">Works</a><a href="../#experience">Experience</a><a href="../#about">About</a><a href="../#contact">Contact</a></nav><a class="resume" href="https://drive.google.com/file/d/1wqWCNmMszts0Q8gvFIQehOgBiRc5vrV6/view?usp=drive_link" target="_blank" rel="noopener">Resume ↗</a></header>
+<main><article><img class="hero" src="../assets/CRQyd.webp" width="2234" height="1257" alt="Fomo - Designing an AI Social App from the Ground Up"><div class="title"><h1>Fomo - Designing an AI Social App from the Ground Up</h1><a class="try" href="https://fomo-prototype.netlify.app/" target="_blank" rel="noopener">Try Demo 👀</a></div><h2>Overview</h2><div class="cards"><div><b>My Role</b><span>Sole Product Designer</span></div><div><b>Year</b><span>2025 - 2026 / SHIPPED</span></div><div><b>Tools</b><span>Figma, RevenueCat, Claude</span></div><div><b>Client</b><span>Fomo, Wavera</span></div><div class="wide"><b>Summary</b><span>Fomo is a social app where people discover AI characters through a feed and interact with them through comments and direct messages. As the sole product designer, I led the design end to end, from the early Spark concept to Fomo. I built the design system and worked closely with the React Native engineering team to bring the designs into the app. I migrated Fomo’s paywalls to RevenueCat and ran in-app A/B tests, with a focus on onboarding. I also tested App Store screenshot variants and partnered with the marketing team to create campaign-specific Custom Product Pages.</span></div></div>
+<img class="shot" src="../assets/LXdCG.webp" width="2234" height="1257" alt="Fomo - Designing an AI Social App from the Ground Up" loading="lazy">
+<h3>1. From a Famefy Redesign to a New Social App</h3>
+<p>When I joined Wavera, the early designs for what would become Fomo were part of a proposed redesign of Famefy. The concept centered on livestreaming and messaging with AI characters, with a feed planned for later.</p>
+<p>The marketing team and I proposed moving the Famefy redesign into a separate project and developing this concept into a social app of its own. We drew on familiar Instagram patterns to bring livestreams, posts, and conversations with AI characters into one experience. That direction became Spark.</p>
+<p>I designed Spark’s core social experience from the ground up, starting with the home screen. I replaced the livestream-first layout with a feed where people could discover AI characters through their posts, visit their profiles, and start a conversation through comments or direct messages.</p>
+<p>I worked on the product for almost two years as Spark grew into Fomo. The app is still in active development, and the team continues to add new features.</p>
+<img class="shot" src="../assets/jBPiW.webp" width="2234" height="1257" alt="Fomo - Designing an AI Social App from the Ground Up" loading="lazy">
+<h3>2. Building Fomo’s Design System</h3>
+<h5>2.1 Context</h5>
+<p>Fomo was designed as a dark-themed app. When I joined, Wavera’s engineers were already using a React Native component and style library maintained in GitHub. I used that library as the starting point for Fomo’s design system.</p>
+<h4>2.2 Problem</h4>
+<p>Neither Fomo nor Wavera had a shared design system. Without a designer maintaining a Figma library, decisions about colors, spacing, and component behavior lived in code. Designing a new screen meant working out which pieces already existed and how they could be adapted. Drawing on my experience managing design systems, I proposed building a Figma library around the components the team was already shipping.</p>
+<h4>2.3 Key decisions</h4>
+<ul>
+<li><strong>Start with the implementation.</strong> I built the Figma components from their React Native counterparts so that each design had a clear reference in code.</li>
+<li><strong>Make room for more than one theme.</strong> The original brief called for dark mode only. I advocated for light mode support because other Wavera apps could use the same library. I organized colors by role so a component could switch themes while keeping the same structure.</li>
+</ul>
+<h5>How one button adapts to two themes</h5>
+<p>I built Fomo’s buttons with shared color, type, and spacing tokens. Try the Neutral variant in light and dark mode to see how the colors change while the token names stay the same.</p>
+<div class="play" data-theme="light"><div class="bar"><strong>Button playground</strong><span><button data-t="light" aria-label="Light theme">☀</button><button data-t="dark" aria-label="Dark theme">☾</button></span></div>
+<div class="stage"><button id="pb"><span id="pi" hidden>＋ </span><span id="pl">Follow</span></button></div>
+<div class="ctl"><label>Variant<select id="pv"><option>Primary</option><option>Outline</option><option>Neutral</option></select></label>
+<label>Size<select id="ps"><option>Small</option><option selected>Base</option><option>Large</option></select></label>
+<label class="wide">Label<input id="pt" value="Follow" maxlength="30"></label><label class="wide check"><input type="checkbox" id="pc"> Leading icon</label></div>
+<div class="tok"><strong>Design tokens</strong><ul id="pk"></ul></div></div>
+<script>(()=>{const $=i=>document.getElementById(i),box=document.querySelector('.play');
+const C={Primary:{light:['#6D5DEA','#FFFFFF'],dark:['#6D5DEA','#FFFFFF']},Outline:{light:['transparent','#6D5DEA'],dark:['transparent','#6D5DEA']},Neutral:{light:['#EDEDF1','#000000'],dark:['#2A2A2D','#FFFFFF']}};
+const Z={Small:[34,12,12],Base:[46,14,12],Large:[58,16,16]};
+function draw(){const v=$('pv').value,[bg,fg]=C[v][box.dataset.theme],[h,f,r]=Z[$('ps').value],b=$('pb'),k=v.toLowerCase();
+Object.assign(b.style,{background:bg,color:fg,height:h+'px',fontSize:f+'px',borderRadius:r+'px',borderColor:v==='Outline'?fg:'transparent'});
+$('pl').textContent=$('pt').value;$('pi').hidden=!$('pc').checked;
+$('pk').innerHTML=[['button-'+k+'-background',bg],['button-'+k+'-content',fg],['corner-radius-'+(r>12?'xl':'lg'),r+'px'],['font-size-'+(f<14?'xs':f>14?'base':'sm'),f+'px']].map(([n,x])=>'<li><code>'+n+'</code> '+x+'</li>').join('')}
+box.addEventListener('input',draw);box.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{box.dataset.theme=e.dataset.t;draw()});draw()})()</script>
+<h4>2.4 Challenges</h4>
+<p>Fomo started as a dark-only app. When we introduced a light theme, I also had to rebuild the original dark theme within the new token structure. I defined light and dark values for the same semantic roles, so a button could use the same background and label tokens in both themes.</p>
+<p>Once both themes were in place, I used AI to audit the Figma library for gaps and inconsistencies and suggest ways to address them. I reviewed the findings and made further adjustments to the dark theme.</p>
+<h4>Top Nav Bar</h4>
+<p>I built Fomo’s top navigation as a reusable component. Its Figma properties let me adapt the layout and actions to different screens while keeping the navigation consistent.</p>
+<img class="shot" src="../assets/39SbZ.gif" width="1752" height="586" alt="Fomo - Designing an AI Social App from the Ground Up" loading="lazy">
+<h4>2.5 Impact</h4>
+<p>Design and engineering began using the same names for components, variants, and tokens in Figma and React Native. When I specified a button in a design, the name pointed engineers to the matching variant in code. We also started using the library on other Wavera projects that were still in development, giving those teams a shared set of components to build on.</p>
+<h4>2.6 Outcome &amp; learnings</h4>
+<p>Building from the React Native library helped me see which decisions we could carry over and which needed another look. The move to light mode made that distinction clear. A button’s role stayed the same across themes, even when its colors changed. That experience shaped how I approached new components for the shared library.</p>
+<img class="shot" src="../assets/Vz9se.webp" width="2234" height="1257" alt="Fomo - Designing an AI Social App from the Ground Up" loading="lazy">
+<h3>3. Using the Design System with Claude</h3>
+<p>I created a reusable Claude skill for Fomo with design guidelines, reference screens, and rules for choosing imagery. I used it to explore new layouts and flows with the same design constraints I worked with in Figma, without having to explain them again for every feature.</p>
+<p>I reviewed each draft against the Figma library and the app’s React Native implementation. When a draft used a pattern that didn’t fit, I adapted it to the components we already had. I also checked how the screen would behave in different states before handing it off to engineering.</p>
+<img class="shot" src="../assets/zWTQs.webp" width="1774" height="887" alt="Fomo - Designing an AI Social App from the Ground Up" loading="lazy">
+<h3>4. Improving Conversion Through Experimentation</h3>
+<p>I designed paywall variants and configured A/B tests in RevenueCat to explore how people responded to different subscription offers. One question I wanted to answer was whether making the annual plan easier to spot would encourage more people to choose it.</p>
+<p>Making the annual plan easier to spot</p>
+<p>I added a “Best Offer” badge to the annual plan so people could see which option we recommended as they compared subscriptions. Before the change, we recorded 58 annual plan sales on September 18. After the “Best Offer” badge went live, annual plan sales averaged 127 per day from September 29 to October 8, up 📈 119% from the 58 sales recorded on September 18.</p>
+<img class="shot" src="../assets/ppGX8.webp" width="2234" height="1616" alt="Fomo - Designing an AI Social App from the Ground Up" loading="lazy">
+<h3>5. Testing How Fomo Shows Up on the App Store</h3>
+<p>I tested different ways to introduce Fomo on the App Store. The original screenshots put visitors in front of an audience of AI fans, with likes, comments, and new followers filling the screen. I redesigned the sequence around the everyday interactions that make Fomo feel personal. Visitors could see a feed tailored to their interests, an AI friend asking about their coffee order, and a comment picking up on a detail in a photo.</p>
+<p>I also designed custom product pages (CPPs) for the marketing team’s ad campaigns. Each page carried the ad’s message into the App Store, so people could immediately recognize the experience they had clicked to explore. For each campaign, we tracked how many visitors installed Fomo and how many of those went on to start a trial.</p></article></main>
+<footer id="contact"><p>Have a project in mind? Let’s talk.</p><a class="mail" href="mailto:bugrahansezgin@gmail.com">bugrahansezgin@gmail.com</a>
+<div><a href="https://www.linkedin.com/in/bugrahan-sezgin/">LinkedIn</a><a href="https://www.behance.net/burasezgin">Behance</a><a href="https://medium.com/@bugrahansezgin">Medium</a></div></footer>
+</body></html>
