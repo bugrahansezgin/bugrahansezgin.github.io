@@ -188,11 +188,40 @@ header{max-width:1240px}
 /* ===== Experience: screen-darker arka plan (tam genişlik), text-primary isimler, Skills chip hover ===== */
 #experience{background:var(--color-bg-deep);box-shadow:0 0 0 100vmax var(--color-bg-deep);clip-path:inset(0 -100vmax)}
 .jobs b{color:var(--color-text-primary);font-weight:var(--font-weight-medium)}
-#experience .tags li{color:var(--color-text-secondary);transition:color var(--duration-fast) ease,box-shadow var(--duration-fast) ease,background-color var(--duration-fast) ease}
+.tags--skill li{color:var(--color-text-secondary);transition:color var(--duration-fast) ease,box-shadow var(--duration-fast) ease,background-color var(--duration-fast) ease}
 @media(hover:hover) and (pointer:fine){
-#experience .tags li:hover{color:var(--color-text-primary);box-shadow:inset 0 -2px 3px rgba(0,0,0,.4),inset 0 2px 6px rgba(255,255,255,.15)}
+.tags--skill li:hover{color:var(--color-text-primary);box-shadow:inset 0 -2px 3px rgba(0,0,0,.4),inset 0 2px 6px rgba(255,255,255,.15)}
 }
-@media(prefers-reduced-motion:reduce){#experience .tags li{transition:none}}
+@media(prefers-reduced-motion:reduce){.tags--skill li{transition:none}}
 
 /* Üst bar arka planı tam genişlik; içerik 1200px'te kalır */
 header{max-width:none;padding-inline:max(20px,calc((100% - 1200px)/2))}
+
+/* ===== Design System sayfası (/design-system/) ===== */
+.ds-page main{max-width:1240px}
+.ds-page section{padding:var(--space-10) 0}
+.ds-page h2{margin:0 0 var(--space-4)}
+.ds-page h3{margin:var(--space-8) 0 var(--space-3);font-size:var(--text-lg)}
+.ds-page code{font:var(--font-weight-regular) var(--text-sm)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--color-text-secondary);background:var(--color-surface);padding:2px 6px;border-radius:var(--radius-sm)}
+.ds-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-4)}
+.ds-swatch{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-3);background:var(--color-surface);border-radius:var(--radius-lg)}
+.ds-swatch b{font-size:var(--text-sm);word-break:break-all}.ds-swatch small{color:var(--color-text-muted)}
+.ds-chipbox{display:block;height:56px;border-radius:var(--radius-md);border:1px solid var(--color-border-subtle);margin-bottom:var(--space-2)}
+.ds-swatch code{align-self:flex-start;word-break:break-all}
+.ds-type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-6);padding:var(--space-5) 0;border-top:1px solid var(--color-border)}
+.ds-meta{display:flex;flex-direction:column;gap:var(--space-2);align-items:flex-start}.ds-meta code{word-break:break-all}
+.ds-sample{min-width:0}
+.ds-rows{display:flex;flex-direction:column;gap:var(--space-3)}
+.ds-row{display:flex;align-items:center;gap:var(--space-4)}.ds-row>code:first-child{min-width:170px}
+.ds-bar{display:block;height:16px;background:var(--color-text-secondary);border-radius:2px}
+.ds-radii{display:flex;flex-wrap:wrap;gap:var(--space-6)}
+.ds-radius{display:flex;flex-direction:column;gap:var(--space-2);align-items:flex-start}
+.ds-radius span{display:block;width:96px;height:96px;background:var(--color-surface-highlight)}
+.ds-comp{margin-top:var(--space-10)}
+.ds-comp>p{margin:0 0 var(--space-3)}
+.ds-demo{padding:var(--space-6);background:var(--color-bg-deep);border:1px solid var(--color-border);border-radius:var(--radius-lg);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4)}
+.ds-demo>*{max-width:100%}
+.ds-demo .cards,.ds-demo .work,.ds-demo .jobs,.ds-demo .section-head{width:100%}
+pre.ds-code{margin:var(--space-3) 0 0;padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-md);overflow:auto;font-size:var(--text-sm)}
+pre.ds-code code{background:none;padding:0;white-space:pre;color:var(--color-text-secondary)}
+@media(max-width:809.98px){.ds-type{grid-template-columns:1fr;gap:var(--space-3)}.ds-row>code:first-child{min-width:130px}}

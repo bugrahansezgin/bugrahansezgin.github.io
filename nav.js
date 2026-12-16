@@ -20,6 +20,7 @@ let frame=0,pending='',timer;
 
 /* Aktif bölüm */
 function currentKey(){
+  if(host.dataset.active==='none')return '-';
   if(!isHome)return 'works';
   const secs=keys.map(k=>[k,document.getElementById(k)]).filter(x=>x[1]).sort((a,b)=>a[1].getBoundingClientRect().top-b[1].getBoundingClientRect().top);
   let key='';
