@@ -298,8 +298,14 @@ html.lightbox-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.resume{transition:none}.resume:active{transform:none}}
 
 /* Hero: dengeli satır kırılımı ve sıkı dikey ritim */
-.intro h1{max-width:17em;text-wrap:balance}
-.intro{display:flex;flex-direction:column;justify-content:center;min-height:80vh;min-height:80svh;padding-block:var(--space-10)}
+/* Hero: ortalı tipografi + imleci izleyen ışıklı nokta ızgarası */
+html{overflow-x:clip}
+.intro{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:80vh;min-height:80svh;padding-block:var(--space-10)}
+.intro h1{font-size:clamp(38px,6.4vw,92px);line-height:1.05;max-width:14em;text-wrap:balance;margin-inline:auto}
+.intro p{max-width:34em;margin:var(--space-8) auto 0;font-size:clamp(16px,1.6vw,22px);line-height:2;text-wrap:balance}
+.intro::before,.intro::after{content:"";position:absolute;inset:-80px calc(50% - 50vw);pointer-events:none}
+.intro::before{z-index:-2;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(440px 340px at var(--x,50%) var(--y,42%),#000,transparent);mask-image:radial-gradient(440px 340px at var(--x,50%) var(--y,42%),#000,transparent)}
+.intro::after{z-index:-1;background:radial-gradient(540px 400px at var(--x,50%) var(--y,42%),rgba(102,65,216,.22),transparent 70%)}
 #works{padding-top:0}
 
 /* ===== Experience: dikey zaman çizgisi (tarihler gerçek bir sıra) ===== */

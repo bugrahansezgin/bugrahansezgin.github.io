@@ -83,4 +83,13 @@ if(!noMotion.matches){
   noMotion.addEventListener('change',queue);
   layout();
 })();
+/* Hero: ışık ve nokta ızgarası imleci izler (hareketi azalt açıksa sabit kalır) */
+(()=>{
+  const hero=$('.intro');if(!hero||noMotion.matches)return;
+  let raf=0,x=0,y=0;
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;hero.style.setProperty('--x',x+'px');hero.style.setProperty('--y',y+'px')});
+  },{passive:true});
+})();
 })();
