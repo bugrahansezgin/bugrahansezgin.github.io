@@ -276,3 +276,10 @@ html.lightbox-open{overflow:hidden}
 #works.works--flow .work>*{filter:none}
 }
 .ds-demo .resume{text-decoration:none}
+
+/* Mobil: Selected work başlığı kaydırdıkça küçülür, alt başlık kaybolur (motion.js --head-p ile sürer) */
+@media(prefers-reduced-motion:no-preference){
+#works.works--compact .section-head{pointer-events:none}
+#works.works--compact .section-head h2{transform-origin:left top;scale:calc(1 - .38*var(--head-p,0))}
+#works.works--compact .section-head p{filter:opacity(calc(1 - 1.6*var(--head-p,0)))}
+}

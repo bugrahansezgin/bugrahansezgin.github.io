@@ -26,14 +26,17 @@ if(!noMotion.matches){
   function layout(){
     const mobile=innerWidth<810;
     /* Başlık üst barın altında sabit kalır; kutular başlığın 40px altında yığılır */
-    const barH=bar?bar.offsetHeight:(mobile?80:84), headH=head?head.offsetHeight:0, gap=40, offset=16, step=mobile?5:10;
+    const barH=bar?bar.offsetHeight:(mobile?80:84), offset=16, step=mobile?5:10;
+    /* Mobilde başlık kaydırdıkça küçülür, alt başlık kaybolur: yığılma için küçük halinin yüksekliği esas alınır */
+    const h2=head&&head.querySelector('h2');
+    const headH=head?(mobile&&h2?Math.round(h2.offsetHeight*.62):head.offsetHeight):0, gap=mobile?24:40;
     const maxH=Math.max(...cards.map(c=>c.offsetHeight));
     const stagger=Math.min(cards.length-1,3)*step;
     /* Ekran kutuya yetmiyorsa (küçük telefon) kutu alttan kesilmesin:
        full = başlık + yığılma, nohead = başlık sabit kalmaz, flow = yığılma yok, normal kaydırma */
     let mode='full';
     if(barH+offset+headH+gap+stagger+maxH>innerHeight)mode=(barH+offset+stagger+maxH<=innerHeight)?'nohead':'flow';
-    if(section){section.classList.toggle('works--nohead',mode==='nohead');section.classList.toggle('works--flow',mode==='flow')}
+    if(section){section.classList.toggle('works--compact',mobile&&mode==='full');section.classList.toggle('works--nohead',mode==='nohead');section.classList.toggle('works--flow',mode==='flow')}
     layout.mode=mode;
     document.documentElement.style.setProperty('--header-h',barH+'px');
     const base=mode==='full'?barH+offset+headH+gap:barH+offset;
@@ -59,6 +62,15 @@ if(!noMotion.matches){
       head.dataset.ty=String(ty);head.style.transform=ty?'translateY('+ty+'px)':'';
     }
     if(head&&layout.mode!=='full'){head.style.transform='';head.dataset.ty='0'}
+    if(head){
+      /* küçülme ilerlemesi: başlık sabitlendikten sonraki ilk ~60px kaydırmada 0 → 1 */
+      let hp=0;
+      if(section&&section.classList.contains('works--compact')){
+        const stuckHead=(parseFloat(document.documentElement.style.getPropertyValue('--header-h'))||0)+16;
+        hp=Math.min(1,Math.max(0,(stuckHead-section.getBoundingClientRect().top)/60));
+      }
+      head.style.setProperty('--head-p',hp.toFixed(3));
+    }
     cards.forEach((c,i)=>{
       const h=c.offsetHeight;
       const p=i+1<cards.length&&layout.mode!=='flow'?Math.min(1,Math.max(0,1-(tops[i+1]-tops[i])/h)):0;
