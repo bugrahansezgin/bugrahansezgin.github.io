@@ -5,7 +5,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 /* 1. Sayfa açılırken sırayla belirme */
 if(!noMotion.matches){
   /* Tek koreografi: yalnızca hero açılışı ve proje kutuları belirir; diğer bölümler sabit */
-  const items=[['h1',.05],['.intro p',.15]];
+  const items=[['h1',.05],['.lead p',.15],['.lead-row',.25]];
   const els=[];
   for(const [sel,d] of items){const el=$(sel);if(el)els.push([el,d])}
   $$('#works .work').forEach((el,i)=>els.push([el,i===0?.3:0]));
@@ -22,7 +22,7 @@ if(!noMotion.matches){
   const bar=document.getElementById('site-header'),section=$('#works');
   function layout(){
     const mobile=innerWidth<810;
-    const barH=bar?bar.offsetHeight:(mobile?80:84), offset=mobile?24:48, step=mobile?5:10;
+    const barH=bar?bar.offsetHeight+(parseFloat(getComputedStyle(bar).top)||0):(mobile?66:72), offset=mobile?24:48, step=mobile?5:10;
     const maxH=Math.max(...cards.map(c=>c.offsetHeight));
     const stagger=Math.min(cards.length-1,3)*step;
     /* Ekran kutuya yetmiyorsa (küçük telefon) kutu alttan kesilmesin: yığılma kapanır, normal kaydırma */
@@ -55,14 +55,5 @@ if(!noMotion.matches){
   addEventListener('resize',layout,{passive:true});
   noMotion.addEventListener('change',queue);
   layout();
-})();
-/* Hero: ışık ve nokta ızgarası imleci izler (hareketi azalt açıksa sabit kalır) */
-(()=>{
-  const hero=$('.intro');if(!hero||noMotion.matches)return;
-  let raf=0,x=0,y=0;
-  hero.addEventListener('pointermove',e=>{
-    const r=hero.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;
-    if(!raf)raf=requestAnimationFrame(()=>{raf=0;hero.style.setProperty('--x',x+'px');hero.style.setProperty('--y',y+'px')});
-  },{passive:true});
 })();
 })();
