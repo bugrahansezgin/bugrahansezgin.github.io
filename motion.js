@@ -22,7 +22,7 @@ if(!noMotion.matches){
   const bar=document.getElementById('site-header'),section=$('#works');
   function layout(){
     const mobile=innerWidth<810;
-    const barH=bar?bar.offsetHeight:(mobile?80:84), offset=mobile?24:48, step=mobile?5:10;
+    const barH=bar?bar.offsetHeight+(parseFloat(getComputedStyle(bar).top)||0):(mobile?66:72), offset=mobile?24:48, step=mobile?5:10;
     const maxH=Math.max(...cards.map(c=>c.offsetHeight));
     const stagger=Math.min(cards.length-1,3)*step;
     /* Ekran kutuya yetmiyorsa (küçük telefon) kutu alttan kesilmesin: yığılma kapanır, normal kaydırma */

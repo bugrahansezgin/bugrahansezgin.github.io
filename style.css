@@ -59,7 +59,7 @@
   /* Hareket */
   --ease-out:cubic-bezier(.23,1,.32,1);        /* giriş / çıkış */
   --ease-in-out:cubic-bezier(.77,0,.175,1);    /* ekran içi hareket */
-  --color-selection:#8b6cf0;
+  --color-selection:#8b6cf0; --color-nav-pill:rgba(29,29,29,.9);
   --duration-press:160ms; --duration-fast:200ms; --duration-base:240ms; --duration-reveal:500ms;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--font-weight-regular) var(--text-base)/var(--leading-base) var(--font-sans)}
@@ -296,8 +296,19 @@ html{overflow-x:clip}
 .intro::before,.intro::after{content:"";position:absolute;inset:-160px calc(50% - 50vw) -80px;pointer-events:none}
 .intro::before{z-index:-2;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(440px 340px at var(--x,50%) var(--y,42%),#000,transparent);mask-image:radial-gradient(440px 340px at var(--x,50%) var(--y,42%),#000,transparent)}
 .intro::after{z-index:-1;background:radial-gradient(540px 400px at var(--x,50%) var(--y,42%),rgba(102,65,216,.22),transparent 70%)}
+/* ===== Üst menü: ortada yüzen hap (tüm sayfalar) ===== */
+#site-header{position:sticky;top:var(--space-4);width:max-content;max-width:calc(100% - 2*var(--space-3));min-height:0;margin:var(--space-4) auto 0;padding:7px 7px 7px 22px;gap:var(--space-4);background:var(--color-nav-pill);border:1px solid var(--color-border);border-radius:var(--radius-pill);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#site-header .logo{margin:0;white-space:nowrap}
+#site-header nav{background:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#site-header nav a{height:40px}
+#site-header .resume{height:40px;padding:0 var(--space-5);border-radius:var(--radius-pill)}
+@media(max-width:809.98px){
+#site-header{top:var(--space-3);width:calc(100% - 2*var(--space-3));margin-top:var(--space-3);padding:5px 5px 5px 20px;justify-content:space-between}
+#site-header .menu-btn{margin:0}
+}
+
 /* ===== Ana sayfa hero: sola yaslı başlık, Figma seçim çerçevesi, üç proje ===== */
-.lead{padding-top:var(--space-16)}
+.lead{padding-top:var(--space-12,48px)}
 .lead h1{margin:0;font-size:clamp(40px,5.3vw,76px);line-height:1.12;max-width:14em}
 .lead p{max-width:34em;margin:var(--space-6) 0 0;font-size:clamp(16px,1.5vw,21px);line-height:1.5}
 .select{position:relative;display:inline-block;white-space:nowrap;padding:0 .08em;outline:1.5px solid var(--color-selection)}
