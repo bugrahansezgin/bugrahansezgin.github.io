@@ -314,8 +314,6 @@ html{overflow-x:clip}
 .select{position:relative;display:inline-block;white-space:nowrap;padding:0 .08em;outline:1.5px solid var(--color-selection)}
 .select__box i{position:absolute;width:9px;height:9px;background:var(--color-white);border:1.5px solid var(--color-selection)}
 .select__box i:nth-child(1){left:-5px;top:-5px}.select__box i:nth-child(2){right:-5px;top:-5px}.select__box i:nth-child(3){left:-5px;bottom:-5px}.select__box i:nth-child(4){right:-5px;bottom:-5px}
-.select__cursor{position:absolute;right:-48px;top:-34px;padding:3px 8px;border-radius:6px;background:var(--color-cursor,#6641d8);color:var(--color-white);font-size:12px;font-weight:var(--font-weight-medium);line-height:16px;letter-spacing:0}
-.select__cursor::before{content:"";position:absolute;left:-10px;top:-11px;border-style:solid;border-width:11px 11px 0 0;border-color:var(--color-cursor,#6641d8) transparent transparent}
 .lead-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5);margin-top:var(--space-12,48px)}
 .lead-row a{display:block;border-radius:var(--radius-xl);overflow:hidden;transition:transform var(--duration-fast) var(--ease-out)}
 .lead-row img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -323,7 +321,6 @@ html{overflow-x:clip}
 .lead-row a:focus-visible{outline:2px solid var(--color-white);outline-offset:3px}
 @media(max-width:809.98px){
 .lead{padding-top:var(--space-10)}
-.select__cursor{display:none}
 .lead-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:var(--space-3);margin-top:var(--space-8);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .lead-row a{scroll-snap-align:start}
 .lead-row a:focus-visible{outline-offset:-3px}
@@ -377,11 +374,3 @@ article>p,article>h2,article>h3,article>h4,article>h5,article>ul,article>ol{max-
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mail{-webkit-user-select:text;user-select:text}
 
-/* Figma tarzı imleç (cursor.js) */
-html.has-cursor,html.has-cursor *{cursor:none!important}
-.cursor{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;color:var(--color-cursor,#6641d8);opacity:0;transition:opacity .15s ease;will-change:transform}
-.cursor.is-on{opacity:1}
-.cursor__arrow{display:block;transition:transform var(--duration-press) var(--ease-out);transform-origin:3px 2.5px}
-.cursor.is-down .cursor__arrow{transform:scale(.85)}
-.cursor__label{position:absolute;left:14px;top:20px;padding:3px 8px;border-radius:6px;background:currentColor;font-size:12px;font-weight:var(--font-weight-medium);line-height:16px;white-space:nowrap;will-change:transform}
-.cursor__label{color:#fff;background:var(--color-cursor,#6641d8)}
