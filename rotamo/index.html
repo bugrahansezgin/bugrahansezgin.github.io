@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotamo | Bugrahan Sezgin</title><meta name="description" content="Rotamo is an iOS calendar for on-call shifts and working hours that I designed and built, starting from a need at home.">
+<link rel="canonical" href="https://www.bugrahansezgin.com/rotamo/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#121212"><meta property="og:type" content="article"><meta property="og:url" content="https://www.bugrahansezgin.com/rotamo/"><meta property="og:site_name" content="Bugrahan Sezgin"><meta property="og:title" content="Store Watch | Bugrahan Sezgin"><meta property="og:description" content="Rotamo is an iOS calendar for on-call shifts and working hours that I designed and built, starting from a need at home.">
+<link rel="preload" href="/assets/s400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/s500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/s700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header id="site-header"></header><script src="/nav.js"></script>
+<main><article><img class="hero" src="../assets/rotamo/cover.webp" width="1600" height="1200" alt="Rotamo list, calendar and journal screens"><div class="title"><h1>Rotamo: A Shift Calendar You Can Read at a Glance</h1></div><h2>Overview</h2><div class="cards"><div><b>My Role</b><span>Product and UI/UX designer. I made the product and design decisions and built the app with Claude Code.</span></div><div><b>Year</b><span>2026 – 2027 / SHIPPED</span></div><div><b>Tools</b><span>Claude Code</span></div><div><b>Platform</b><span>iOS (App Store: Rotamo: Nöbet Takvimi)</span></div><div class="wide summary"><b><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12C7.971 12 12 7.971 12 3C12 7.971 16.029 12 21 12C16.029 12 12 16.029 12 21C12 16.029 7.971 12 3 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Summary</b><span>Rotamo is a personal calendar for on-call shifts and working hours. It started with a need at home: my spouse is an emergency physician, and the goal was to end the question “When was my shift again?”</span></div></div>
+
+<h3>The Problem</h3>
+<p>A doctor’s month doesn’t follow a weekly pattern. 24-hour shifts, day shifts, evenings and days off are mixed together, and the question that matters is simple: when am I working next?</p>
+<p>Before Rotamo, the roster arrived as an image on WhatsApp, while shift requests were entered in Excel. Checking a single date meant opening WhatsApp and finding that photo, or digging it out of the gallery.</p>
+
+<h3>Who It’s For</h3>
+<p>The first user was my spouse. In total, three doctors, my spouse included, have used the app. Rotamo is deliberately personal: you see only your own shifts. There are no groups, accounts or shared calendars.</p>
+
+<h3>Learning from Competitors’ Reviews</h3>
+<p>I listed the similar apps on the App Store and went through their reviews. I pulled out what people rated low and disliked, and set a goal for Rotamo: none of those problems. Three problems shaped my decisions:</p>
+<ul>
+<li><b>Ads in the way.</b> Ads appeared while adding a shift or moving between screens. Rotamo has no ads.</li>
+<li><b>Hours that don’t fit.</b> Some apps couldn’t take a 24-hour shift. In Rotamo, the 24-hour on-call shift is a built-in type, and hours are adjustable.</li>
+<li><b>Lost records.</b> People reported shifts and notes disappearing. Rotamo lets you back up your data and restore it.</li>
+</ul>
+
+<h3>Key Design Decisions</h3>
+<h4>1. A month you can read at a glance</h4>
+<p>Each shift type has its own color, icon, name and hours, so color is never the only cue. The 24-hour shift uses a soft red and a half-filled circle for day plus night. Finished shifts fade and get a tick, which leaves what’s ahead as the strongest thing on screen.</p>
+<h4>2. No countdown on the home screen</h4>
+<p>There is no “2 days to go” counter above the calendar, because counting down to a shift is bad for morale. The information is still there in the shift’s detail sheet for when you ask for it. The widget follows the same rule: it shows the next shift without a day countdown, and shows time remaining only once a shift is underway.</p>
+<h4>3. A journal that’s fun to fill in</h4>
+<p>The journal started as a request for a mood board: a place to record how a shift went. I made it a main feature and added ratings. After a shift you rate it (good, okay, rough), add tags, who you worked with, and a note for next time. That note comes back on your next shift and in its reminder. Over a month it builds a mood calendar and a report card. The app never asks for a rating on launch: a notification arrives an hour after the shift ends, with a “Not now” option.</p>
+<img class="shot" src="../assets/rotamo/board-journal.webp" width="1600" height="1200" alt="Rating a shift and the monthly mood calendar" loading="lazy">
+<h4>4. The next shift on the Home Screen</h4>
+<p>I treated the iOS widget as a priority feature. It shows the next shift with its date, place and hours, plus the three entries after it, so checking your schedule doesn’t require opening the app. A running shift is also visible on the Home Screen.</p>
+<img class="shot" src="../assets/rotamo/board-widgets.webp" width="1600" height="1200" alt="Home Screen widgets during an on-call shift" loading="lazy">
+<h4>5. Your data stays on your phone</h4>
+<p>Shifts and journal notes are never sent to a server. There is no sign-up, and no ads. I removed the backend I had planned rather than take on the obligations of transferring personal data abroad. The journal also reminds you not to write patient names or patient information.</p>
+
+<h3>What Changed from the Prototype</h3>
+<img class="shot" src="../assets/rotamo/board-prototype.webp" width="1600" height="1200" alt="The early Turkish prototype next to the shipped calendar" loading="lazy">
+<ul>
+<li>The greeting at the top of the home screen was removed.</li>
+<li>Swap and hand-over flows were removed. You simply edit or delete a shift.</li>
+<li>Specialty templates were removed, because the app isn’t only for emergency doctors. Hours are adjustable instead.</li>
+<li>The “Area” field became “Workplace”, because it could be mistaken for a note box.</li>
+<li>The navigation became Calendar, Journal and Profile.</li>
+</ul>
+
+<h3>What I Learned from Doctors</h3>
+<p>Watching three doctors use the app, and hearing what they asked for, shaped most of version 1.0.</p>
+<h4>One calendar view wasn’t enough</h4>
+<p>They didn’t want to be limited to a month grid, and one of them preferred a list. They also asked for a more compact grid, like other calendar apps, alongside the solid color days. Rotamo now has three views: colored days, plain days and list.</p>
+<img class="shot" src="../assets/rotamo/board-views.webp" width="1600" height="1200" alt="Colored days, plain days and list views" loading="lazy">
+<h4>A note is not a workplace</h4>
+<p>One of them had a colleague’s end-of-residency dinner the next day and typed it into the workplace field. It then stayed there as an option, although it was only meant for that one day. I added one-off notes for upcoming shifts.</p>
+<img class="shot" src="../assets/rotamo/board-note.webp" width="1600" height="1200" alt="A shift detail sheet with a one-off note" loading="lazy">
+<h4>Entering a month shouldn’t take a month of taps</h4>
+<ul>
+<li>Adding several shifts at once, instead of one tap at a time.</li>
+<li>Importing the roster from a photo or an Excel file. I proposed this, and they agreed it would make things easier.</li>
+<li>Long-pressing a shift and dragging it to another day. I saw them try this during testing before it existed.</li>
+</ul>
+<video class="shot" src="../assets/rotamo/drag-board.mp4" poster="../assets/rotamo/drag-board.webp" width="1600" height="1200" autoplay muted loop playsinline aria-label="Dragging an on-call shift to the next day"></video>
+<h4>Make it theirs</h4>
+<ul>
+<li>Adjustable hours for on-call and working shifts.</li>
+<li>A dark theme as well as a light one.</li>
+<li>Custom colors and icons for on-call, work, morning, evening and leave.</li>
+</ul>
+<img class="shot" src="../assets/rotamo/board-entry.webp" width="1600" height="1200" alt="Importing a roster and editing a shift type" loading="lazy">
+<img class="shot" src="../assets/rotamo/board-dark.webp" width="1600" height="1200" alt="The three calendar views in the dark theme" loading="lazy">
+<h4>See it without opening the app</h4>
+<p>They wanted their shifts on the Home Screen, and, while on shift, to see how far into it they were. Both became widgets, and during a shift the widget shows the time remaining.</p>
+
+<h3>Outcome</h3>
+<p>Rotamo 1.0 is on the App Store, in Turkish and English.</p>
+</article><div class="next" role="navigation" aria-label="More projects"><a class="next-card" href="../store-watch-showcase/" style="--tint:#41a0d8"><span class="next-text"><small>Next project</small><b>Store Watch</b></span><img src="../assets/store-watch-cover.svg" width="1600" height="1200" alt="" loading="lazy"></a><a class="btn btn--secondary" href="/#works">All work</a></div></main>
+<footer id="contact"><p>Have a project in mind? Let’s talk.</p><div class="mail-row"><a class="mail" href="mailto:bugrahansezgin@gmail.com">bugrahansezgin@gmail.com</a><button class="btn btn--secondary copy-mail" type="button" data-copy="bugrahansezgin@gmail.com" aria-live="polite"><span>Copy email</span></button></div></footer>
+<script src="../lightbox.js" defer></script>
+</body></html>
